@@ -1,0 +1,169 @@
+/* style.css — Dashboard Pengaduan Disdukcapil Kota Cimahi */
+
+      .nav-month {
+        color: #1e293b !important;
+      }
+      .nav-tag {
+        color: #1e293b !important;
+      }
+      .nav-active {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        color: #1e293b;
+      }
+      .nav-month:not(.nav-active):enabled:hover {
+        background: rgba(59, 130, 246, 0.08);
+      }
+      .nav-month.month-missing:not(.nav-active) {
+        opacity: 0.35;
+        cursor: default;
+      }
+      aside nav::-webkit-scrollbar {
+        width: 6px;
+      }
+      aside nav::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.25);
+        border-radius: 4px;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        min-height: 100vh;
+      }
+      #app-container {
+        min-height: 100vh;
+        overflow: hidden;
+      }
+      header {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+      }
+      main {
+        overflow: hidden;
+        min-height: calc(100vh - 98px);
+        padding: 0.35rem 0.45rem;
+      }
+      /* Compact dashboard: 4 columns so panels can be slightly wider */
+      #dashboard {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.6rem;
+        min-height: auto;
+        max-height: none;
+        overflow: visible;
+        grid-auto-rows: minmax(0, auto);
+      }
+      /* Hero and center caption span full width; KPI section handled separately */
+      #dashboard > section#hero-card,
+      #dashboard > p.text-center {
+        grid-column: 1 / -1;
+      }
+      /* Make the chart/detail sections transparent so their child panels become
+         direct children of the #dashboard grid — this lets the four panels
+         occupy a single responsive row of four columns. */
+      section[aria-labelledby="charts-heading"] {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+      section[class*="lg:grid-cols-2"] {
+        display: contents;
+      }
+      section:has(#chart-layanan) {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 0.6rem;
+      }
+      #hero-card {
+        padding: 0.7rem;
+        gap: 0.45rem;
+      }
+      #hero-card .h-14 {
+        height: 2.25rem;
+        width: 2.25rem;
+      }
+      #hero-card .text-2xl {
+        font-size: 1.15rem;
+      }
+      /* KPI row: compact single-line layout (5 cards) */
+      section[aria-labelledby="kpis-heading"] {
+        gap: 0.35rem;
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      section[aria-labelledby="kpis-heading"] article {
+        padding: 0.55rem;
+        min-height: 84px;
+      }
+      /* Chart panels slightly larger to better fill horizontal space */
+      .chart-panel,
+      .detail-panel {
+        padding: 0.65rem !important;
+        min-height: 200px !important;
+        overflow: visible;
+      }
+      .chart-area {
+        height: 15vh !important;
+        min-height: 140px !important;
+      }
+      .chart-panel h3,
+      .detail-panel h3 {
+        margin-bottom: 0.2rem !important;
+        font-size: 0.92rem !important;
+      }
+      .chart-panel p,
+      .detail-panel p {
+        margin-bottom: 0.25rem !important;
+        font-size: 0.72rem !important;
+      }
+      .chart-legend {
+        width: 100%;
+        overflow: visible;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem 1rem;
+      }
+      .chart-legend .legend-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        color: #1e293b;
+        font-size: 0.88rem;
+        white-space: normal;
+        line-height: 1.3;
+      }
+      .chart-legend .legend-item span {
+        white-space: normal;
+        display: block;
+      }
+      .legend-swatch {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        flex-shrink: 0;
+        border: 1px solid rgba(30, 41, 59, 0.15);
+        margin-top: 3px;
+      }
+      #dashboard > p.text-center {
+        margin-top: auto;
+        margin-bottom: 0;
+      }
+      /* Wrapper used to scale the whole app so it fits a single screen */
+      #app-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #scale-target {
+        transform-origin: top left;
+        transition: transform 120ms linear;
+        will-change: transform;
+        width: max-content;
+      }

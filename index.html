@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Mal Pelayanan Publik Cimahi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-white font-sans text-slate-800 antialiased relative"
+  >
+    <!-- Login Screen -->
+    <div
+      id="login-screen"
+      class="absolute inset-0 z-50 flex items-center justify-center bg-gray-100"
+    >
+      <div
+        class="w-full max-w-sm rounded-2xl border border-slate-300 bg-white p-8 shadow-2xl"
+      >
+        <div class="mb-6 flex justify-center">
+          <img
+            src="logo-jpg.jpg"
+            alt="Logo Mal Pelayanan Publik Cimahi"
+            class="h-12 w-12 object-contain"
+          />
+        </div>
+        <h2 class="text-center text-xl font-bold text-slate-900">
+          Mal Pelayanan Publik Cimahi
+        </h2>
+        <p class="mt-2 text-center text-sm text-slate-600">
+          Masuk ke Dashboard Pelayanan
+        </p>
+        <form id="login-form" class="mt-8 space-y-4">
+          <div>
+            <label
+              for="username"
+              class="block text-sm font-medium text-slate-700"
+              >Username</label
+            >
+            <input
+              type="text"
+              id="username"
+              required
+              class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
+          <div>
+            <label
+              for="password"
+              class="block text-sm font-medium text-slate-700"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              required
+              class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
+          <p id="login-error" class="hidden text-sm text-red-400">
+            Username atau password salah.
+          </p>
+          <button
+            type="submit"
+            class="mt-2 flex w-full justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-blue-600/25 transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          >
+            Masuk
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="app-container" class="hidden min-h-screen">
+      <div id="scale-target" class="flex h-full">
+        <!-- Sidebar -->
+        <aside
+          class="flex w-[200px] shrink-0 flex-col border-r border-slate-300 bg-white"
+        >
+          <div class="flex items-center gap-3 border-b border-slate-300 p-5">
+            <img
+              src="logo-jpg.jpg"
+              alt="Logo Mal Pelayanan Publik "
+              class="h-12 w-12 shrink-0 object-contain"
+            />
+            <div class="min-w-0">
+              <p class="text-sm font-bold leading-tight text-slate-900">
+                Mal Pelayanan<br/>Publik
+              </p>
+              <p class="mt-1 text-xs text-orange-500 font-semibold">Kota Cimahi</p>
+            </div>
+          </div>
+          <nav class="flex-1 overflow-y-auto px-3 py-4">
+            <p
+              class="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-700"
+            >
+              Rekap 2026
+            </p>
+            <ul
+              id="month-nav"
+              class="space-y-1"
+              role="navigation"
+              aria-label="Bulan rekapan"
+            >
+              <li>
+                <button
+                  type="button"
+                  data-month="JANUARI"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Januari</span
+                  ><span
+                    class="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-medium uppercase text-slate-600 nav-tag"
+                    >—</span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="FEBRUARI"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Februari</span
+                  ><span
+                    class="nav-tag rounded px-1.5 py-0.5 text-[10px] text-slate-700"
+                    >•</span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="MARET"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Maret</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="APRIL"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>April</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="MEI"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Mei</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="JUNI"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Juni</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="JULI"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Juli</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="AGUSTUS"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Agustus</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="SEPTEMBER"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>September</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="OKTOBER"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Oktober</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="NOVEMBER"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>November</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-month="DESEMBER"
+                  class="nav-month flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition"
+                >
+                  <span>Desember</span
+                  ><span class="nav-tag text-[10px] text-slate-700">•</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <div class="border-t border-slate-300 p-3 space-y-3">
+            <div class="flex flex-col gap-2">
+              <label
+                for="xlsx"
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-blue-600/25 transition hover:bg-blue-500"
+              >
+                <svg
+                  class="h-5 w-5"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
+                  />
+                </svg>
+                Import Excel
+              </label>
+              <input
+                id="xlsx"
+                type="file"
+                accept=".xlsx,.xlsm"
+                class="sr-only"
+              />
+              <p
+                id="file-hint"
+                class="text-center text-[11px] text-slate-700"
+              >
+                Belum ada file.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-logout"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-600 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-500 hover:bg-white/5"
+            >
+              <svg
+                class="h-4 w-4"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M18 12H9m9 0 3-3m-3 3 3 3"
+                />
+              </svg>
+              Keluar dari Sistem
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="flex min-w-0 flex-1 flex-col bg-white">
+          <header
+            class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-300 px-5 py-5 md:px-8"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <img
+                  src="logo-jpg.jpg"
+                  alt="Logo"
+                  class="h-8 w-8 shrink-0 object-contain"
+                />
+                <h1
+                  id="page-title"
+                  class="truncate text-xl font-bold text-slate-900 md:text-2xl"
+                >
+                  Mal Pelayanan Publik
+                </h1>
+                <span
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-400"
+                >
+                  <span
+                    class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"
+                  ></span>
+                  Sistem Aktif
+                </span>
+              </div>
+            </div>
+          </header>
+
+          <main class="flex-1 px-3 py-4 md:px-6">
+            <div
+              id="empty-state"
+              class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-10 text-center"
+            >
+              <p class="font-medium text-slate-800">Muat workbook Mal Pelayanan Publik Cimahi</p>
+              <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
+                Unggah file Excel (<span class="text-slate-300"
+                  >sheet JANUARI–DESEMBER</span
+                >). Ringkasan menyesuaikan bulan yang Anda pilih di panel kiri.
+              </p>
+            </div>
+
+            <div id="dashboard" class="hidden">
+              <!-- Hero --> 
+              <section
+                id="hero-card"
+                class="flex flex-col gap-5 rounded-2xl border border-slate-300/60 bg-slate-50 p-6 shadow-xl sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div class="flex items-start gap-4">
+                  <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600/25 text-blue-400 ring-1 ring-blue-500/40"
+                  >
+                    <svg
+                      class="h-8 w-8"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.13h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-9.75"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <p
+                      id="hero-period"
+                      class="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl"
+                    >
+                      —
+                    </p>
+                    <p id="hero-line" class="mt-2 text-sm text-slate-600">—</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- KPI row -->
+              <section
+                aria-labelledby="kpis-heading"
+                class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
+              >
+                <h2 id="kpis-heading" class="sr-only">Indikator utama</h2>
+                <article
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-5 shadow-lg"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p
+                      class="text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                    >
+                      Pesan Masuk
+                    </p>
+                    <span
+                      class="rounded-lg bg-slate-200 p-1.5 text-slate-300"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 0 0-1.06-.44H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                  <p
+                    id="kpi-total"
+                    class="mt-3 text-3xl font-bold tabular-nums text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p id="kpi-sub-total" class="mt-2 text-xs text-slate-700">
+                    —
+                  </p>
+                </article>
+                <article
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-5 shadow-lg"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p
+                      class="text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                    >
+                      Selesai
+                    </p>
+                    <span
+                      class="rounded-lg bg-emerald-500/15 p-1.5 text-emerald-400"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                  <p
+                    id="kpi-selesai"
+                    class="mt-3 text-3xl font-bold tabular-nums text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p id="kpi-sub-selesai" class="mt-2 text-xs text-slate-700">
+                    —
+                  </p>
+                </article>
+                <article
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-5 shadow-lg"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p
+                      class="text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                    >
+                      Menunggu
+                    </p>
+                    <span
+                      class="rounded-lg bg-amber-500/15 p-1.5 text-amber-400"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                  <p
+                    id="kpi-menunggu"
+                    class="mt-3 text-3xl font-bold tabular-nums text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p class="mt-2 text-xs text-slate-700">Perlu tindak lanjut</p>
+                </article>
+                <article
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-5 shadow-lg"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p
+                      class="text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                    >
+                      Rata-rata selesai
+                    </p>
+                    <span
+                      class="rounded-lg bg-purple-500/15 p-1.5 text-purple-400"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M3.75 13.5 10.5 6.75 14.25 11.25 20.25 5.25M20.25 5.25v4.5h-4.5"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                  <p
+                    id="kpi-avg"
+                    class="mt-3 text-3xl font-bold tabular-nums text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p id="kpi-sub-avg" class="mt-2 text-xs text-slate-700">
+                    hari per pengaduan
+                  </p>
+                  <p
+                    id="kpi-avg-note"
+                    class="mt-1 text-[11px] leading-snug text-slate-600"
+                  ></p>
+                </article>
+                <article
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-5 shadow-lg"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p
+                      class="text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                    >
+                      Petugas aktif
+                    </p>
+                    <span
+                      class="rounded-lg bg-blue-500/15 p-1.5 text-blue-400"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                  <p
+                    id="kpi-staff"
+                    class="mt-3 text-3xl font-bold tabular-nums text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p
+                    id="kpi-sub-staff"
+                    class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-700"
+                    title=""
+                  >
+                    —
+                  </p>
+                </article>
+              </section>
+
+              <!-- Donut row (referensi utama) -->
+              <section
+                aria-labelledby="charts-heading"
+                class="grid gap-6"
+              >
+                <h2 id="charts-heading" class="sr-only">Diagram</h2>
+                <div
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-6 shadow-xl chart-panel"
+                >
+                  <h3 class="text-base font-semibold text-slate-900">
+                    Per kategori
+                  </h3>
+                  <p class="text-xs text-slate-700">
+                    Berdasarkan kolom KATEGORI
+                  </p>
+                  <div class="mt-6 chart-area">
+                    <canvas
+                      id="chart-kategori"
+                      aria-label="Donut per kategori"
+                      class="w-full h-full"
+                    ></canvas>
+                  </div>
+                  <div id="legend-chart-kategori" class="chart-legend"></div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-6 shadow-xl chart-panel"
+                >
+                  <h3 class="text-base font-semibold text-slate-900">
+                    Sumber pesan
+                  </h3>
+                  <p class="text-xs text-slate-700">
+                    Berdasarkan kolom SUMBER PESAN
+                  </p>
+                  <div class="mt-6 chart-area">
+                    <canvas
+                      id="chart-sumber"
+                      aria-label="Donut sumber pesan"
+                      class="w-full h-full"
+                    ></canvas>
+                  </div>
+                  <div id="legend-chart-sumber" class="chart-legend"></div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-300 bg-slate-50 p-6 shadow-xl detail-panel"
+                >
+                  <h3 class="text-base font-semibold text-slate-900">
+                    Top layanan
+                  </h3>
+                  <p class="text-xs text-slate-700">LAYANAN</p>
+                  <div class="mt-4 h-[280px] chart-area">
+                    <canvas
+                      id="chart-layanan"
+                      aria-label="Grafik layanan"
+                    ></canvas>
+                  </div>
+                  <div id="legend-chart-layanan" class="chart-legend mt-4"></div>
+                </div>
+              </section>
+
+              <p class="text-center text-[11px] text-slate-700">
+                Semua pemrosesan di peramban; data tidak dikirim ke luar.
+              </p>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
